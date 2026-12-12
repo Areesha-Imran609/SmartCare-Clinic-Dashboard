@@ -51,3 +51,45 @@ No real patient information is used.
 ## Project Purpose
 The sample data will be used for developing
 the SmartCare Clinic Admin Dashboard.
+
+
+
+## Data Dictionary
+
+The generated clinic data is stored in `data/clinic_data.json`. It contains three types of records: Patients, Doctors, and Appointments.
+
+### 1. Patients
+
+| Field | Description |
+|---|---|
+| patient_id | Unique ID assigned to each patient |
+| name | Full name of the patient |
+| email | Patient's email address |
+| phone | Patient's contact number |
+| date_of_birth | Patient's date of birth |
+| gender | Patient's gender |
+| address | Patient's residential address |
+
+### 2. Doctors
+
+| Field | Description |
+|---|---|
+| doctor_id | Unique ID assigned to each doctor |
+| name | Full name of the doctor |
+| specialty | Doctor's medical specialty |
+| email | Doctor's email address |
+| phone | Doctor's contact number |
+
+### 3. Appointments
+
+| Field | Description |
+|---|---|
+| appointment_id | Unique ID assigned to each appointment |
+| patient_id | ID of the patient attending the appointment |
+| doctor_id | ID of the doctor assigned to the appointment |
+| date | Appointment date |
+| time | Appointment time |
+| reason | Reason for the appointment |
+| status | Current appointment status |
+
+**Note:** All records are fictional sample data generated using Python Faker. No real patient information is used.
