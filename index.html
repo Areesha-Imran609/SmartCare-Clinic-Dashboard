@@ -118,23 +118,109 @@
             </header>
 
             <!-- Main Content Area -->
-            <main class="content-area">
+                <main class="content-area">
 
-                <div class="page-heading">
-                    <div>
-                        <h3>Welcome Back!</h3>
-                        <p>Manage your clinic activities from one place.</p>
-                    </div>
+    <div class="page-heading">
+        <div>
+            <h3>Welcome Back!</h3>
+            <p>Here is an overview of your clinic activities.</p>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-4 summary-cards">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="summary-card patients-card">
+                <div>
+                    <p>Total Patients</p>
+                    <h2 id="totalPatients">0</h2>
+                    <span>Registered patients</span>
                 </div>
-
-                <div class="empty-dashboard">
-                    <i class="bi bi-hospital"></i>
-                    <h4>SmartCare Dashboard</h4>
-                    <p>Your clinic dashboard is ready.</p>
-                    <span>Dashboard content will be added in the next tasks.</span>
+                <div class="card-icon">
+                    <i class="bi bi-people-fill"></i>
                 </div>
+            </div>
+        </div>
 
-            </main>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="summary-card appointments-card">
+                <div>
+                    <p>Today's Appointments</p>
+                    <h2 id="todayAppointments">0</h2>
+                    <span>Scheduled for today</span>
+                </div>
+                <div class="card-icon">
+                    <i class="bi bi-calendar-check-fill"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="summary-card doctors-card">
+                <div>
+                    <p>Doctors on Duty</p>
+                    <h2 id="doctorsOnDuty">0</h2>
+                    <span>Available doctors</span>
+                </div>
+                <div class="card-icon">
+                    <i class="bi bi-person-badge-fill"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="summary-card cancelled-card">
+                <div>
+                    <p>Cancelled This Week</p>
+                    <h2 id="cancelledAppointments">0</h2>
+                    <span>Cancelled appointments</span>
+                </div>
+                <div class="card-icon">
+                    <i class="bi bi-calendar-x-fill"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Activity Panel -->
+    <div class="activity-panel">
+
+        <div class="activity-header">
+            <div>
+                <h4>Recent Activity</h4>
+                <p>Latest clinic appointments</p>
+            </div>
+            <span class="activity-label">Latest 8</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table activity-table">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentAppointments">
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            Loading appointments...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</main>
 
         </div>
 
@@ -142,6 +228,7 @@
 
     <!-- Bootstrap 5 JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+    
+     <script src="script.js"></script>
 </body>
 </html>
