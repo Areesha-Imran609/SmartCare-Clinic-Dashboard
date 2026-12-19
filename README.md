@@ -121,3 +121,18 @@ The generated clinic data is stored in `data/clinic_data.json`. It contains thre
 ## Project Purpose
 
 The purpose of this project is to develop a clean, responsive clinic administration dashboard with sample data to demonstrate basic frontend development and clinic data management.
+
+## Patient Appointments Page
+
+Created a separate patient appointments page (`appointments.html`) using the existing clinic data.
+
+### Features
+- Displays patient appointments with doctor details.
+- Search appointments by patient or doctor name.
+- Filter appointments by status.
+- Shows appointment count.
+- Responsive layout for desktop and mobile screens.
+
+### Screenshots
+- Desktop View: `screenshots/appointments-desktop.png`
+- Mobile View: `screenshots/appointments-mobile.png`
