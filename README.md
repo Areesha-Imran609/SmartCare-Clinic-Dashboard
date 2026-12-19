@@ -134,5 +134,8 @@ Created a separate patient appointments page (`appointments.html`) using the exi
 - Responsive layout for desktop and mobile screens.
 
 ### Screenshots
-- Desktop View: `screenshots/appointments-desktop.png`
-- Mobile View: `screenshots/appointments-mobile.png`
+### Desktop View
+![Appointments Desktop View](screenshots/appointments-desktop.png)
+
+### Mobile View
+![Appointments Mobile View](screenshots/appointments-mobile.png)
