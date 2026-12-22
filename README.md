@@ -139,3 +139,21 @@ Created a separate patient appointments page (`appointments.html`) using the exi
 
 ### Mobile View
 ![Appointments Mobile View](screenshots/appointments-mobile.png)
+
+## Testing Checklist
+
+The following checks have been performed manually in the browser to verify the SmartCare dashboard.
+
+| # | Test Check                      | Expected Result                          | Result |
+| - | ------------------------------- | ---------------------------------------- | ------ |
+| 1 | Open the dashboard              | Dashboard loads without errors.          | PASS |
+| 2 | Check sidebar navigation        | Sidebar links work correctly.             | PASS |
+| 3 | Check sidebar on mobile         | Sidebar opens and closes on small screens. | PASS |
+| 4 | Check header at 375px width     | Header remains usable on mobile.          | PASS |
+| 5 | Check summary cards             | Summary numbers load from JSON data.      | PASS |
+| 6 | Check appointments table        | Appointment records display correctly.    | PASS |
+| 7 | Test appointment filters        | Filters show matching records.            | PASS |
+| 8 | Check appointment status badges | Correct status badges are displayed.      | PASS |
+| 9 | Refresh the dashboard           | Data loads again without errors.          | PASS |
+
+All nine tests passed successfully during manual browser testing.
