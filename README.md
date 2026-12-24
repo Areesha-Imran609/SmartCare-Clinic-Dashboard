@@ -157,3 +157,26 @@ The following checks have been performed manually in the browser to verify the S
 | 9 | Refresh the dashboard           | Data loads again without errors.          | PASS |
 
 All nine tests passed successfully during manual browser testing.
+
+## Project Handover – Next Steps
+
+The SmartCare dashboard currently uses sample clinic data stored in `data/clinic_data.json`.
+
+### Next Development Steps
+
+The next developer should continue by building a dedicated Patient Records page.
+
+- Display patient records from the sample data.
+- Add search and filtering options for patients.
+- Add functionality to view individual patient details.
+- Implement adding, editing and deleting patient records.
+- Connect patient records to a database or backend API for permanent storage.
+- Validate patient information before saving changes.
+
+These improvements will help move the dashboard from sample data to a more complete clinic management system.
+
+## Demo Recording
+
+A short screen recording demonstrating the SmartCare dashboard, appointments page, filters and responsive layout is available here:
+
+**Recording Link:** [https://youtu.be/xr8efoHiCfs]
