@@ -12,6 +12,42 @@ class Patient
         $this->db = $database->connect();
     }
 
+    // Validate patient data
+    private function validateData($data)
+    {
+        $name = trim($data['name'] ?? '');
+        $dob = $data['date_of_birth'] ?? '';
+        $phone = trim($data['phone'] ?? '');
+        $gender = $data['gender'] ?? '';
+        $status = $data['status'] ?? '';
+
+        if ($name === '' || strlen($name) > 100) {
+            throw new Exception("Please enter a valid patient name.");
+        }
+
+        $date = DateTime::createFromFormat('!Y-m-d', $dob);
+
+        if (!$date || $date->format('Y-m-d') !== $dob) {
+            throw new Exception("Please enter a valid date of birth.");
+        }
+
+        if ($dob > date('Y-m-d')) {
+            throw new Exception("Date of birth cannot be in the future.");
+        }
+
+        if (!preg_match('/^[0-9+\-\s()]{7,20}$/', $phone)) {
+            throw new Exception("Please enter a valid phone number.");
+        }
+
+        if (!in_array($gender, ['Male', 'Female', 'Other'], true)) {
+            throw new Exception("Please select a valid gender.");
+        }
+
+        if (!in_array($status, ['Active', 'Inactive'], true)) {
+            throw new Exception("Please select a valid status.");
+        }
+    }
+
     // Get all patients
     public function getAll()
     {
@@ -34,16 +70,18 @@ class Patient
     // Add new patient
     public function create($data)
     {
-        $sql = "INSERT INTO patients 
+        $this->validateData($data);
+
+        $sql = "INSERT INTO patients
                 (name, date_of_birth, phone, gender, status)
                 VALUES (?, ?, ?, ?, ?)";
 
         $stmt = $this->db->prepare($sql);
 
         return $stmt->execute([
-            $data['name'],
+            trim($data['name']),
             $data['date_of_birth'],
-            $data['phone'],
+            trim($data['phone']),
             $data['gender'],
             $data['status']
         ]);
@@ -52,17 +90,23 @@ class Patient
     // Update patient
     public function update($id, $data)
     {
-        $sql = "UPDATE patients 
-                SET name = ?, date_of_birth = ?, phone = ?, 
+        if (!filter_var($id, FILTER_VALIDATE_INT) || $id <= 0) {
+            throw new Exception("Invalid patient ID.");
+        }
+
+        $this->validateData($data);
+
+        $sql = "UPDATE patients
+                SET name = ?, date_of_birth = ?, phone = ?,
                     gender = ?, status = ?
                 WHERE id = ?";
 
         $stmt = $this->db->prepare($sql);
 
         return $stmt->execute([
-            $data['name'],
+            trim($data['name']),
             $data['date_of_birth'],
-            $data['phone'],
+            trim($data['phone']),
             $data['gender'],
             $data['status'],
             $id
@@ -75,7 +119,8 @@ class Patient
         $sql = "DELETE FROM patients WHERE id = ?";
 
         $stmt = $this->db->prepare($sql);
+        $stmt->execute([$id]);
 
-        return $stmt->execute([$id]);
+        return $stmt->rowCount() > 0;
     }
 }

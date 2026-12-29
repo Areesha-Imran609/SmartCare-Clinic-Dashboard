@@ -1,5 +1,3 @@
-?variant="standard" id="62841"}
-```php
 <?php
 
 require_once 'Patient.php';
@@ -41,9 +39,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-// Success message
+// Success messages
 if (isset($_GET['success'])) {
     $message = "Patient added successfully!";
+}
+
+if (isset($_GET['updated'])) {
+    $message = "Patient updated successfully!";
+}
+
+if (isset($_GET['deleted'])) {
+    $message = "Patient deleted successfully!";
 }
 
 // Get all patients
@@ -108,6 +114,14 @@ $patients = $patient->getAll();
             background: #185b78;
         }
 
+        .delete-btn {
+            background: #dc3545;
+        }
+
+        .delete-btn:hover {
+            background: #b02a37;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -133,6 +147,12 @@ $patients = $patient->getAll();
             margin-bottom: 15px;
         }
 
+        .actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
         @media(max-width: 600px) {
             body {
                 padding: 12px;
@@ -147,7 +167,7 @@ $patients = $patient->getAll();
             }
 
             table {
-                min-width: 650px;
+                min-width: 750px;
             }
         }
 
@@ -225,6 +245,7 @@ $patients = $patient->getAll();
                     <th>Phone</th>
                     <th>Gender</th>
                     <th>Status</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -235,12 +256,55 @@ $patients = $patient->getAll();
                     <?php foreach ($patients as $p): ?>
 
                         <tr>
-                            <td><?= htmlspecialchars((string)$p['id']) ?></td>
-                            <td><?= htmlspecialchars($p['name']) ?></td>
-                            <td><?= htmlspecialchars($p['date_of_birth']) ?></td>
-                            <td><?= htmlspecialchars($p['phone']) ?></td>
-                            <td><?= htmlspecialchars($p['gender']) ?></td>
-                            <td><?= htmlspecialchars($p['status']) ?></td>
+
+                            <td>
+                                <?= htmlspecialchars((string)$p['id']) ?>
+                            </td>
+
+                            <td>
+                                <?= htmlspecialchars($p['name']) ?>
+                            </td>
+
+                            <td>
+                                <?= htmlspecialchars($p['date_of_birth']) ?>
+                            </td>
+
+                            <td>
+                                <?= htmlspecialchars($p['phone']) ?>
+                            </td>
+
+                            <td>
+                                <?= htmlspecialchars($p['gender']) ?>
+                            </td>
+
+                            <td>
+                                <?= htmlspecialchars($p['status']) ?>
+                            </td>
+
+                            <td>
+                                <div class="actions">
+
+                                    <a href="edit.php?id=<?= (int)$p['id'] ?>">
+                                        Edit
+                                    </a>
+
+                                    <form method="POST"
+                                          action="delete.php"
+                                          onsubmit="return confirm('Are you sure you want to delete this patient?');">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="<?= (int)$p['id'] ?>">
+
+                                        <button type="submit" class="delete-btn">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            </td>
+
                         </tr>
 
                     <?php endforeach; ?>
@@ -248,7 +312,7 @@ $patients = $patient->getAll();
                 <?php else: ?>
 
                     <tr>
-                        <td colspan="6">No patient records found.</td>
+                        <td colspan="7">No patient records found.</td>
                     </tr>
 
                 <?php endif; ?>
@@ -263,4 +327,3 @@ $patients = $patient->getAll();
 
 </body>
 </html>
-```
