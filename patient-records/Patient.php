@@ -48,13 +48,49 @@ class Patient
         }
     }
 
-    // Get all patients
-    public function getAll()
-    {
-        $sql = "SELECT * FROM patients ORDER BY id DESC";
+    // Get patients with search and status filter
+public function getAll($search = '', $status = '', $limit = 100)
+{
+    $sql = "SELECT * FROM patients WHERE 1=1";
+    $params = [];
 
-        return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+    // Search patients by name
+    if (!empty($search)) {
+        $sql .= " AND name LIKE :search";
+        $params[':search'] = '%' . trim($search) . '%';
     }
+
+    // Filter patients by status
+    if (!empty($status)) {
+
+        if (!in_array($status, ['Active', 'Inactive'], true)) {
+            throw new Exception("Invalid patient status.");
+        }
+
+        $sql .= " AND status = :status";
+        $params[':status'] = $status;
+    }
+
+    // Order records by latest ID
+    $sql .= " ORDER BY id DESC";
+
+    // Limit database results
+    $limit = max(1, min(100, (int)$limit));
+
+    $sql .= " LIMIT :limit";
+
+    $stmt = $this->db->prepare($sql);
+
+    foreach ($params as $key => $value) {
+        $stmt->bindValue($key, $value, PDO::PARAM_STR);
+    }
+
+    $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+
+    $stmt->execute();
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 
     // Get patient by ID
     public function getById($id)

@@ -2,40 +2,50 @@
 
 require_once 'Patient.php';
 
-$patient = new Patient();
+$patient = null;
+$patients = [];
 $message = "";
 $error = "";
 
+// Database connection
+try {
+    $patient = new Patient();
+
+} catch (Throwable $e) {
+
+    error_log($e->getMessage());
+
+    $error = "Unable to connect to the database. Please try again later.";
+}
+
 // Add new patient
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+if ($patient && $_SERVER["REQUEST_METHOD"] === "POST") {
 
     try {
 
         $data = [
-            'name' => trim($_POST['name']),
-            'date_of_birth' => $_POST['date_of_birth'],
-            'phone' => trim($_POST['phone']),
-            'gender' => $_POST['gender'],
-            'status' => $_POST['status']
+            'name' => trim($_POST['name'] ?? ''),
+            'date_of_birth' => $_POST['date_of_birth'] ?? '',
+            'phone' => trim($_POST['phone'] ?? ''),
+            'gender' => $_POST['gender'] ?? '',
+            'status' => $_POST['status'] ?? ''
         ];
-
-        if (
-            empty($data['name']) ||
-            empty($data['date_of_birth']) ||
-            empty($data['phone']) ||
-            empty($data['gender']) ||
-            empty($data['status'])
-        ) {
-            throw new Exception("Please fill all fields.");
-        }
 
         $patient->create($data);
 
         header("Location: index.php?success=1");
         exit;
 
+    } catch (PDOException $e) {
+
+        error_log($e->getMessage());
+
+        $error = "Unable to save patient information. Please try again.";
+
     } catch (Exception $e) {
+
         $error = $e->getMessage();
+
     }
 }
 
@@ -52,8 +62,28 @@ if (isset($_GET['deleted'])) {
     $message = "Patient deleted successfully!";
 }
 
-// Get all patients
-$patients = $patient->getAll();
+// Search and status filter
+$search = trim($_GET['search'] ?? '');
+$status = $_GET['status'] ?? '';
+
+if ($patient) {
+
+    try {
+
+        $patients = $patient->getAll($search, $status, 100);
+
+    } catch (PDOException $e) {
+
+        error_log($e->getMessage());
+
+        $error = "Unable to load patient records. Please try again later.";
+
+    } catch (Exception $e) {
+
+        $error = $e->getMessage();
+
+    }
+}
 
 ?>
 
@@ -61,7 +91,9 @@ $patients = $patient->getAll();
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>SmartCare - Patient Records</title>
@@ -101,16 +133,18 @@ $patients = $patient->getAll();
             box-sizing: border-box;
         }
 
-        button {
+        button, .add-btn {
             background: #247ba0;
             color: white;
             border: none;
             padding: 12px 22px;
             border-radius: 5px;
             cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
         }
 
-        button:hover {
+        button:hover, .add-btn:hover {
             background: #185b78;
         }
 
@@ -120,6 +154,18 @@ $patients = $patient->getAll();
 
         .delete-btn:hover {
             background: #b02a37;
+        }
+
+        .view-btn {
+            background: #247ba0;
+            color: white;
+            padding: 7px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .edit-btn {
+            color: #247ba0;
         }
 
         table {
@@ -151,9 +197,36 @@ $patients = $patient->getAll();
             display: flex;
             gap: 12px;
             align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto auto;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-form input,
+        .search-form select {
+            margin: 0;
+        }
+
+        .reset-btn {
+            background: #6c757d;
+        }
+
+        .reset-btn:hover {
+            background: #565e64;
         }
 
         @media(max-width: 600px) {
+
             body {
                 padding: 12px;
             }
@@ -167,8 +240,18 @@ $patients = $patient->getAll();
             }
 
             table {
-                min-width: 750px;
+                min-width: 850px;
             }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .search-form button,
+            .search-form a {
+                text-align: center;
+            }
+
         }
 
     </style>
@@ -183,46 +266,74 @@ $patients = $patient->getAll();
 
     <p>Manage clinic patient information.</p>
 
-    <div class="form-box">
+    <?php if ($message): ?>
+
+        <p class="success">
+            <?= htmlspecialchars($message) ?>
+        </p>
+
+    <?php endif; ?>
+
+    <?php if ($error): ?>
+
+        <p class="error">
+            <?= htmlspecialchars($error) ?>
+        </p>
+
+    <?php endif; ?>
+
+
+    <!-- Add Patient Section -->
+
+    <div class="form-box" id="add-patient">
 
         <h2>Add New Patient</h2>
-
-        <?php if ($message): ?>
-            <p class="success">
-                <?= htmlspecialchars($message) ?>
-            </p>
-        <?php endif; ?>
-
-        <?php if ($error): ?>
-            <p class="error">
-                <?= htmlspecialchars($error) ?>
-            </p>
-        <?php endif; ?>
 
         <form method="POST">
 
             <label>Patient Name</label>
-            <input type="text" name="name" required>
+
+            <input type="text"
+                   name="name"
+                   maxlength="100"
+                   required>
 
             <label>Date of Birth</label>
-            <input type="date" name="date_of_birth" required>
+
+            <input type="date"
+                   name="date_of_birth"
+                   required>
 
             <label>Phone Number</label>
-            <input type="text" name="phone" required>
+
+            <input type="text"
+                   name="phone"
+                   required>
 
             <label>Gender</label>
+
             <select name="gender" required>
+
                 <option value="">Select Gender</option>
+
                 <option value="Male">Male</option>
+
                 <option value="Female">Female</option>
+
                 <option value="Other">Other</option>
+
             </select>
 
             <label>Status</label>
+
             <select name="status" required>
+
                 <option value="">Select Status</option>
+
                 <option value="Active">Active</option>
+
                 <option value="Inactive">Inactive</option>
+
             </select>
 
             <button type="submit">Add Patient</button>
@@ -231,22 +342,82 @@ $patients = $patient->getAll();
 
     </div>
 
+
+    <!-- Patient Records Section -->
+
     <div class="table-box">
 
         <h2>All Patients</h2>
 
+        <a href="#add-patient" class="add-btn">
+            + Add Patient
+        </a>
+
+        <br><br>
+
+
+        <!-- Search and Filter Form -->
+
+        <form method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search patient by name..."
+                value="<?= htmlspecialchars($search) ?>"
+            >
+
+            <select name="status">
+
+                <option value="">All Statuses</option>
+
+                <option value="Active"
+                    <?= $status === 'Active' ? 'selected' : '' ?>>
+                    Active
+                </option>
+
+                <option value="Inactive"
+                    <?= $status === 'Inactive' ? 'selected' : '' ?>>
+                    Inactive
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Search
+            </button>
+
+            <a href="index.php" class="add-btn reset-btn">
+                Reset
+            </a>
+
+        </form>
+
+
+        <!-- Patient Table -->
+
         <table>
 
             <thead>
+
                 <tr>
+
                     <th>ID</th>
+
                     <th>Name</th>
+
                     <th>Date of Birth</th>
+
                     <th>Phone</th>
+
                     <th>Gender</th>
+
                     <th>Status</th>
+
                     <th>Actions</th>
+
                 </tr>
+
             </thead>
 
             <tbody>
@@ -282,9 +453,16 @@ $patients = $patient->getAll();
                             </td>
 
                             <td>
+
                                 <div class="actions">
 
-                                    <a href="edit.php?id=<?= (int)$p['id'] ?>">
+                                    <a class="view-btn"
+                                       href="view.php?id=<?= (int)$p['id'] ?>">
+                                        View
+                                    </a>
+
+                                    <a class="edit-btn"
+                                       href="edit.php?id=<?= (int)$p['id'] ?>">
                                         Edit
                                     </a>
 
@@ -296,13 +474,15 @@ $patients = $patient->getAll();
                                                name="id"
                                                value="<?= (int)$p['id'] ?>">
 
-                                        <button type="submit" class="delete-btn">
+                                        <button type="submit"
+                                                class="delete-btn">
                                             Delete
                                         </button>
 
                                     </form>
 
                                 </div>
+
                             </td>
 
                         </tr>
@@ -312,7 +492,11 @@ $patients = $patient->getAll();
                 <?php else: ?>
 
                     <tr>
-                        <td colspan="7">No patient records found.</td>
+
+                        <td colspan="7">
+                            No patient records found.
+                        </td>
+
                     </tr>
 
                 <?php endif; ?>
@@ -326,4 +510,5 @@ $patients = $patient->getAll();
 </div>
 
 </body>
+
 </html>

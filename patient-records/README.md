@@ -2,14 +2,14 @@
 
 ## Project Overview
 
-The Patient Records Module is a PHP and MySQL-based system developed for managing clinic patient information. It allows users to add, view, update, and delete patient records.
+The Patient Records Module is a PHP and MySQL-based system developed to manage clinic patient information. It allows users to add, view, update, search, filter, and delete patient records.
 
 ## Technologies Used
 
 - PHP
 - MySQL
-- HTML
-- CSS
+- HTML5
+- CSS3
 - XAMPP
 - PDO
 
@@ -24,6 +24,7 @@ patient-records/
 ├── Database.php
 ├── Patient.php
 ├── index.php
+├── view.php
 ├── edit.php
 ├── delete.php
 ├── seed_patients.php
@@ -35,11 +36,15 @@ patient-records/
 ## Features
 
 - Add new patient records.
-- View all patient records.
+- View individual patient details.
+- Display all patient records.
 - Edit existing patient information.
 - Delete patient records with confirmation.
+- Search patients by name.
+- Filter patients by Active and Inactive status.
+- Reset search and filter options.
 - Validate patient information.
-- Generate 40 or more fictional sample patients.
+- Generate fictional sample patient records.
 - Use PDO prepared statements for database queries.
 - Display success and error messages.
 
@@ -61,38 +66,44 @@ Run the following command from the `patient-records` directory:
 C:\xampp\php\php.exe seed_patients.php
 ```
 
-The script checks the existing patient count and generates records only when needed. The database already contains 40 or more patients.
+The script checks the existing patient count and generates records only when needed.
 
 ## Run the Project
 
-Start the PHP development server using:
+Start the PHP development server from the main project directory:
 
 ```powershell
-C:\xampp\php\php.exe -S localhost:8000 -t D:\ezitech\SmartCare-Dashboard\patient-records
+C:\xampp\php\php.exe -S localhost:8000
 ```
 
-Open this URL in your browser:
+Open the following URL in your browser:
 
 ```text
-http://localhost:8000/index.php
+http://localhost:8000/patient-records/index.php
 ```
+
+Make sure MySQL is running in XAMPP.
 
 ## Testing
 
-The following functionalities were tested successfully:
+The following functionalities were tested manually in the browser:
 
-1. Database connection.
+1. Database connection and patient records display.
 2. Add a new patient.
-3. View all patient records.
-4. Update patient information.
-5. Delete patient records.
-6. Delete confirmation message.
-7. Empty field validation.
-8. Invalid phone number validation.
-9. Future date of birth validation.
-10. Gender and status validation.
-11. Sample data generation.
-12. Display of 40 or more patient records.
+3. View individual patient details.
+4. Edit existing patient information.
+5. Delete a patient record.
+6. Search patients by name.
+7. Filter patients by Active status.
+8. Filter patients by Inactive status.
+9. Reset search and filter options.
+10. Display success messages after adding, updating, and deleting records.
+
+### PHP Syntax Check
+
+All nine PHP files were checked using the PHP command-line syntax checker.
+
+**Result:** No syntax errors detected in all nine PHP files.
 
 ## Security and Validation
 
@@ -100,10 +111,11 @@ The following functionalities were tested successfully:
 - Patient input fields are validated before saving.
 - Invalid patient information is rejected.
 - Patient IDs are checked before update and delete operations.
+- Database errors are logged instead of displaying technical details to users.
 
 ## Future Improvements
 
-- Add search functionality for patient records.
 - Add pagination for large patient lists.
-- Add patient profile details.
 - Implement user authentication and role-based access.
+- Add additional patient profile information.
+- Improve patient record management with more advanced features.
